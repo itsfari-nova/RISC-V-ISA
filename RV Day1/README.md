@@ -97,7 +97,7 @@ The Verilog RTL describes the processor's hardware behavior and serves as the st
 
 ---
 
-# Physical Layout
+## Physical Layout
 
 After RTL implementation, the design can proceed through the physical design flow to generate a physical representation of the chip.
 
@@ -143,7 +143,7 @@ Together, these stages demonstrate the connection between processor architecture
 
 ---
 
-# Key Learnings
+## Key Learnings
 
 - Understood the meaning of RISC-V and Instruction Set Architecture (ISA).
 - Learned the basic principles of RISC architecture.
@@ -155,7 +155,7 @@ Together, these stages demonstrate the connection between processor architecture
 
 ---
 
-# Summary
+## Summary
 
 Day 01 marked the beginning of my RISC-V learning journey, where I explored the fundamentals of **RISC-V Instruction Set Architecture and processor implementation**.
 
