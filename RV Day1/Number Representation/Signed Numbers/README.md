@@ -127,5 +127,5 @@ These concepts form an important foundation for understanding arithmetic operati
 ---
 
 <p align="center">
-  <b>Learning the fundamentals of number representation in RISC-V ✨</b>
+  <b>Learning the fundamentals of number representation in RISC-V </b>
 </p>
