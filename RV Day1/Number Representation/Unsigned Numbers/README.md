@@ -1,4 +1,4 @@
-# Number Representation • Understanding Unsigned Numbers
+# 64-bit Number System For Unsigned Numbers
 
 > "Every number inside a computer is represented using binary — a language of 0s and 1s."
 
@@ -39,7 +39,7 @@ The course illustration also introduces different arithmetic operations:
 - Integer multiplication and division
 - Floating-point multiplication and division
 
-![Decimal and Binary Number Systems](Screenshot%202026-12-14%20074516.png)
+<img width="1900" height="1070" alt="Screenshot 2026-12-14 074516" src="https://github.com/user-attachments/assets/50e33183-b8a8-4046-81f9-d88e6ccb431d" />
 
 ## 2. Representation of a 64-bit Number
 
@@ -54,7 +54,7 @@ The binary representation contains **64 bits**, divided into two groups:
 
 Each bit has a position, starting from bit 0 on the right and increasing towards bit 63 on the left.
 
-![64-bit Number Representation](Screenshot%202026-12-14%20074605.png)
+<img width="1900" height="650" alt="Screenshot 2026-12-14 074605" src="https://github.com/user-attachments/assets/54716225-ac34-4679-8eda-92ae8909b060" />
 
 ## 3. Bits, Bytes, Words and Doublewords
 
@@ -81,7 +81,7 @@ A 64-bit doubleword can be divided into:
 
 For a 64-bit value, the bit positions range from 63 to 0.
 
-![Bits Bytes Words and Doublewords](Screenshot%202026-12-14%20074733.png)
+<img width="1900" height="820" alt="Screenshot 2026-12-14 074733" src="https://github.com/user-attachments/assets/fc68045c-bf91-4171-9c92-534fb69df9ed" />
 
 ## 4. Binary Number Patterns
 
@@ -104,7 +104,7 @@ Examples:
 
 As the number of bits increases, the number of possible binary patterns also increases.
 
-![Binary Number Patterns](Screenshot%202026-12-14%20074831.png)
+<img width="1900" height="860" alt="Screenshot 2026-12-14 074831" src="https://github.com/user-attachments/assets/039cd96d-0fc6-4060-a729-23748b2b1e72" />
 
 ## 5. Positional Value of Binary Numbers
 
@@ -140,7 +140,7 @@ Therefore:
 (1011)_2 = (11)_{10}
 \]
 
-![Positional Value of Binary Numbers](Screenshot%202026-12-14%20074902.png)
+<img width="1900" height="547" alt="Screenshot 2026-12-14 074902" src="https://github.com/user-attachments/assets/422ac67b-741d-483f-902f-145c6114f19b" />
 
 ## 6. Unsigned Number Range in RV64
 
@@ -168,7 +168,7 @@ Therefore, the unsigned 64-bit range is:
 
 This means that an RV64 doubleword can represent \(2^{64}\) different unsigned values.
 
-![Unsigned 64-bit Number Range](Screenshot%202026-12-14%20075006.png)
+<img width="1900" height="486" alt="Screenshot 2026-12-14 075006" src="https://github.com/user-attachments/assets/94cd2aa8-5310-4da4-9740-d58c212fdb5d" />
 
 ---
 
@@ -196,6 +196,5 @@ These concepts form an important foundation for understanding RISC-V architectur
 ---
 
 <p align="center">
-  <b>Day 01 • Number Representation – Unsigned Numbers</b><br>
   Learning the fundamentals of binary representation in RISC-V.
 </p>
