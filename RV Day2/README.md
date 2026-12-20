@@ -91,5 +91,5 @@ These concepts help me build a stronger foundation in RISC-V architecture and lo
 ---
 
 <p align="center">
-  <b>Learning RISC-V — Connecting Software, Interfaces and Hardware ⚡</b>
+  <b>Learning RISC-V — Connecting Software, Interfaces and Hardware </b>
 </p>
