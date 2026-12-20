@@ -72,7 +72,7 @@ Through Day 2 of the RISC-V course, I developed an understanding of:
 7. The relationship between ABI, ISA and processor hardware.
 8. The concepts involved in memory allocation for double words.
 
-## 🧠 My Overall Understanding
+## My Overall Understanding
 
 Day 2 helped me understand how software components communicate with each other through well-defined interfaces.
 
