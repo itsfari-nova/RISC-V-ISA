@@ -224,9 +224,46 @@ The implementation includes:
 ### Source Code
 
 The complete TL-Verilog source code is available here:
+```
+\m5_TLV_version 1d: tl-x.org
+\m5
 
-[`student_id_arithmetic.tlv`](student_id_arithmetic.tlv)
+\SV
+   m5_makerchip_module
 
+\TLV
+   $reset = *reset;
+
+   |calc
+      @0
+         // Student ID: 24104
+         // A = 24, B = 1, C = 4, D = 11
+
+         $A[4:0] = 24;
+         $B[4:0] = 1;
+         $C[2:0] = 4;
+         $D[3:0] = 11;
+
+         // Valid input
+         $valid_in = 1;
+
+         // Stage 1: Addition
+         $sum[4:0] = $A + $B;
+
+      @1
+         // Stage 2: Multiplication and addition
+         $product[6:0] = $sum * $C;
+         $Y[6:0] = $product + $D;
+
+         // Valid output
+         $valid_out = $valid_in;
+
+   *passed = *cyc_cnt > 40;
+   *failed = 1'b0;
+
+\SV
+   endmodule
+```
 ## 9. Simulation Results
 
 The design is simulated using the Makerchip platform.
@@ -262,13 +299,57 @@ The important signals observed are:
 
 ### Makerchip Waveform Screenshot
 
-![Makerchip Waveform](screenshots/makerchip_waveform.png)
+<img width="1910" height="1020" alt="Screenshot 2026-12-24 204903" src="https://github.com/user-attachments/assets/4310d684-7b13-44ce-b5e7-d1779e58033e" />
 
-### Makerchip Code Screenshot
+### Makerchip Diagram Screenshot
 
-![Makerchip Code](screenshots/makerchip_code.png)
+<img width="1910" height="1030" alt="Screenshot 2026-12-24 205030" src="https://github.com/user-attachments/assets/ea3ff962-44e5-48b3-b9b5-3f734d5f8c86" />
 
 **Note:** Makerchip displays multi-bit signal values in hexadecimal in the waveform viewer. The corresponding decimal values are used throughout the arithmetic calculations and explanations.
+
+### 10.1 Understanding Hexadecimal Values in the Waveform
+
+The Makerchip waveform viewer displays multi-bit signal values in hexadecimal (base 16) by default.
+
+Since the arithmetic calculations in this assignment are performed and explained in decimal (base 10), the hexadecimal waveform values are converted into their corresponding decimal equivalents for easier understanding.
+
+#### Hexadecimal-to-Decimal Conversion
+
+| Signal | Hexadecimal Value | Decimal Value |
+|:---|:---:|---:|
+| A | 18 | 24 |
+| B | 1 | 1 |
+| C | 4 | 4 |
+| D | b | 11 |
+| sum | 19 | 25 |
+| product | 64 | 100 |
+| Y | 6f | 111 |
+
+#### Conversion Explanation
+
+The final output displayed in the Makerchip waveform is:
+
+\[
+Y = 6f_{16}
+\]
+
+Converting hexadecimal to decimal:
+
+\[
+6f_{16} = (6*16) + 15
+\]
+
+\[
+=96+15
+\]
+
+\[
+Y=111
+\]
+
+Therefore, the waveform output `6f` represents the expected decimal result **111**.
+
+**Observation:** The hexadecimal values displayed in the Makerchip waveform match the expected decimal arithmetic results. This confirms the arithmetic output of the design.
 
 ## 11. Cycle-by-Cycle Explanation
 
@@ -317,7 +398,7 @@ The operands are calculated using the following formulas:
 **Q4. What is the assigned arithmetic operation?**
 
 \[
-Y=(A+B)\times C+D
+Y=(A+B)*C+D
 \]
 
 **Q5. Why are two pipeline stages used?**
