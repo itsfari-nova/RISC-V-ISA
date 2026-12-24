@@ -344,7 +344,7 @@ Converting hexadecimal to decimal:
 \]
 
 \[
-Y=111
+Y=111_{10}
 \]
 
 Therefore, the waveform output `6f` represents the expected decimal result **111**.
