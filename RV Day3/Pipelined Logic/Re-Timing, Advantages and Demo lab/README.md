@@ -61,7 +61,7 @@ The calculation consists of three main operations:
 2. Adding the squared values.
 3. Calculating the square root of the sum.
 
-<img width="1580" height="980" alt="Screenshot 2026-12-25 121754" src="https://github.com/user-attachments/assets/92d6cc57-221c-4b8e-8ed6-5ddf10cff525" />
+<img width="1580" height="900" alt="Screenshot 2026-12-25 121754" src="https://github.com/user-attachments/assets/92d6cc57-221c-4b8e-8ed6-5ddf10cff525" />
 
 ### Understanding the Pipeline
 
@@ -85,7 +85,7 @@ In the Pythagoras example, the operations are distributed across three stages.
 
 The RTL diagram illustrates how flip-flops separate the different stages of the computation.
 
-![Simple Pipeline Timing Abstraction](screenshots/02-timing-abstraction.webp)
+<img width="1510" height="900" alt="Screenshot 2026-12-25 121909" src="https://github.com/user-attachments/assets/6b433754-f1eb-40aa-80dc-a24a67e05600" />
 
 ### Pipeline Stages
 
@@ -135,7 +135,7 @@ The Pythagoras calculation is implemented using TL-Verilog within a pipeline nam
 
 The first stage performs multiplication, the second stage performs addition, and the third stage calculates the square root.
 
-![TL-Verilog Pipeline Implementation](screenshots/03-tlverilog-pipeline.webp)
+<img width="1341" height="410" alt="Screenshot 2026-12-25 191212" src="https://github.com/user-attachments/assets/05da31b3-5f4d-430c-bbb6-bf93ccefdc9c" />
 
 This demonstrates how TL-Verilog uses timing annotations to describe a multi-stage arithmetic pipeline.
 
@@ -163,7 +163,7 @@ In TL-Verilog:
 - Pipeline timing is represented more concisely.
 - Flip-flops are implied from the timing context.
 
-![SystemVerilog vs TL-Verilog](screenshots/04-systemverilog-vs-tlverilog.webp)
+<img width="1760" height="900" alt="Screenshot 2026-12-25 122133" src="https://github.com/user-attachments/assets/ba8dbb99-6fe3-4d01-a84c-a25a8f9e2d56" />
 
 ### Comparison
 
@@ -185,7 +185,7 @@ The session demonstrates how pipeline stages can be redistributed while maintain
 
 ### Before and After Retiming
 
-![Retiming – Easy and Safe](screenshots/05-retiming.webp)
+<img width="1570" height="750" alt="Screenshot 2026-12-25 191354" src="https://github.com/user-attachments/assets/81c26cba-38ce-4fa1-9f7b-856e8daa7111" />
 
 ### Understanding the Diagram
 
@@ -209,7 +209,7 @@ A pipeline helps improve the achievable clock frequency by dividing a long combi
 
 ### Pipeline and Clock Signal
 
-![High Frequency Pipeline](screenshots/06-high-frequency.webp)
+<img width="1238" height="720" alt="Screenshot 2026-12-25 191441" src="https://github.com/user-attachments/assets/6529dc7b-b2e4-4acd-a98f-a52e11abfbec" />
 
 ### Understanding the Diagram
 
@@ -279,8 +279,6 @@ The session also introduces numeric identifiers.
 
 This represents an ahead-by-one reference in the pipeline context.
 
-![Identifiers and Types](screenshots/07-identifiers-and-types.webp)
-
 Understanding identifier conventions is important for writing readable and correctly structured TL-Verilog code.
 
 ## 9. Fibonacci Series in a Pipeline
@@ -319,7 +317,7 @@ The session presents the following code:
 
 The reset condition initializes the sequence to `1`. Otherwise, the next value is generated using the addition of the two previous Fibonacci values.
 
-![Fibonacci Series in a Pipeline](screenshots/08-fibonacci-pipeline.webp)
+<img width="1230" height="720" alt="Screenshot 2026-12-25 191558" src="https://github.com/user-attachments/assets/d1082f9f-e624-4f1f-9cfb-d22848b7ba16" />
 
 ### Key Observation
 
@@ -400,16 +398,3 @@ This session helped me understand the importance of pipelining in digital hardwa
 By studying arithmetic pipelines, timing abstraction, retiming, identifier conventions, and the Fibonacci series, I gained a better understanding of how hardware operations are distributed across multiple stages.
 
 The practical pipeline lab provides an opportunity to apply these concepts using Makerchip and strengthen my understanding of pipeline-based hardware design.
-
----
-
-### Tools and Technologies
-
-- **TL-Verilog** – Pipeline-based hardware description.
-- **Makerchip** – Online platform for TL-Verilog development and visualization.
-- **SandPiper** – TL-Verilog compiler.
-
-**Course:** RISC-V ISA and Digital Design  
-**Session:** Digital Logic with TL-Verilog and Makerchip  
-**Topic:** Pipelined Logic
-
