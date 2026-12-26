@@ -1,4 +1,4 @@
-# RV Day 3 – Pipelined Logic Using TL-Verilog
+# Pipelined Logic Using TL-Verilog
 
 > "Pipelining transforms complex hardware computations into efficient, stage-based operations."
 
@@ -185,7 +185,7 @@ The session demonstrates how pipeline stages can be redistributed while maintain
 
 ### Before and After Retiming
 
-<img width="1570" height="750" alt="Screenshot 2026-12-25 191354" src="https://github.com/user-attachments/assets/81c26cba-38ce-4fa1-9f7b-856e8daa7111" />
+<img width="1570" height="550" alt="Screenshot 2026-12-25 191354" src="https://github.com/user-attachments/assets/81c26cba-38ce-4fa1-9f7b-856e8daa7111" />
 
 ### Understanding the Diagram
 
@@ -209,7 +209,7 @@ A pipeline helps improve the achievable clock frequency by dividing a long combi
 
 ### Pipeline and Clock Signal
 
-<img width="1238" height="720" alt="Screenshot 2026-12-25 191441" src="https://github.com/user-attachments/assets/6529dc7b-b2e4-4acd-a98f-a52e11abfbec" />
+<img width="1238" height="520" alt="Screenshot 2026-12-25 191441" src="https://github.com/user-attachments/assets/6529dc7b-b2e4-4acd-a98f-a52e11abfbec" />
 
 ### Understanding the Diagram
 
@@ -338,8 +338,6 @@ The provided diagram contains:
 - Multiple pipeline stages from `@1` to `@6`.
 - Error conditions represented by red circles.
 - OR operations represented by blue circles.
-
-![Pipeline Lab Assignment](screenshots/09-pipeline-lab.webp)
 
 ### Error Conditions
 
