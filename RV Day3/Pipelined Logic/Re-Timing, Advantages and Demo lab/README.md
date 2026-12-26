@@ -325,52 +325,73 @@ This example demonstrates how TL-Verilog supports sequential computations using 
 
 ## 10. Lab: Pipeline
 
-The session concludes with a practical assignment involving pipeline-based error detection and error handling.
+### Objective
 
-The objective is to reproduce the given pipeline structure in Makerchip using TL-Verilog.
-
-### Lab Architecture
-
-The provided diagram contains:
-
-- A top-level pipeline named `/top`.
-- A computation pipeline named `comp`.
-- Multiple pipeline stages from `@1` to `@6`.
-- Error conditions represented by red circles.
-- OR operations represented by blue circles.
+The objective of this lab is to implement a pipelined error-detection logic using TL-Verilog. Multiple error conditions are combined using OR (`||`) operations at different pipeline stages.
 
 ### Error Conditions
 
-The diagram identifies the following error conditions:
+The design considers four error-condition signals:
 
-| Error Signal | Description |
-|---|---|
-| `$bad_input` | Represents an invalid input condition. |
-| `$illegal_op` | Represents an illegal operation condition. |
-| `$over_flow` | Represents an overflow condition. |
-| `$div_by_zero` | Represents a division-by-zero condition. |
+- `$bad_input` – Represents an invalid input condition.
+- `$illegal_op` – Represents an illegal operation.
+- `$over_flow` – Represents an overflow condition.
+- `$div_by_zero` – Represents a division-by-zero condition.
 
-### OR Operations
+These signals are intentionally left unassigned, as instructed in the lab.
 
-The diagram shows three OR operations:
+### Pipeline Implementation
 
-- `$err1`
-- `$err2`
-- `$err3`
+The OR operations are distributed across three stages of the pipeline:
 
-These signals combine the error conditions using the logical OR operator (`||`).
+| Pipeline Stage | Operation | Output |
+|:---:|---|:---:|
+| `@1` | `$bad_input || $illegal_op` | `$err1` |
+| `@3` | `$err1 || $over_flow` | `$err2` |
+| `@6` | `$err2 || $div_by_zero` | `$err3` |
 
-### Lab Objective
+### TL-Verilog Code
 
-The objective is to:
+```tlv
+|comp
+   @1
+      $err1 = $bad_input || $illegal_op;
 
-1. Create the top-level pipeline `/top`.
-2. Define the computation pipeline `comp`.
-3. Implement the specified pipeline stages.
-4. Combine the different error conditions using OR operations.
-5. Reproduce the expected pipeline structure in Makerchip.
+   @3
+      $err2 = $err1 || $over_flow;
 
-**Note:** The screenshot represents the assigned lab architecture. The completed TL-Verilog implementation, generated diagram, and waveform should be added after completing and verifying the lab in Makerchip.
+   @6
+      $err3 = $err2 || $div_by_zero;
+```
+
+### Pipeline Architecture
+
+The computation is distributed across six pipeline stages (`@0` to `@6`).
+
+1. **Stage @1:** The first two error conditions are combined using OR logic to generate `$err1`.
+2. **Stage @3:** The intermediate result `$err1` is combined with `$over_flow` to generate `$err2`.
+3. **Stage @6:** The intermediate result `$err2` is combined with `$div_by_zero` to generate the final error signal `$err3`.
+
+### Simulation and Visualization
+
+The design was compiled and visualized successfully in Makerchip.
+
+The generated diagram shows:
+- Four error-condition inputs.
+- Three OR operations at the specified pipeline stages.
+- Intermediate signals `$err1` and `$err2`.
+- Final output signal `$err3`.
+
+The waveform displays the input conditions and the corresponding intermediate and final error signals over time.
+
+<img width="1918" height="1020" alt="Screenshot 2026-12-26 082057" src="https://github.com/user-attachments/assets/7da3af3b-6695-4101-8aae-2634a9270542" />
+
+### Learnings
+
+- Understood how to distribute logic across multiple pipeline stages.
+- Learned to use the logical OR (`||`) operator in TL-Verilog.
+- Understood how intermediate signals carry results between pipeline stages.
+- Explored how Makerchip represents pipeline logic through diagrams and waveforms.
 
 ## 11. Key Learnings
 
