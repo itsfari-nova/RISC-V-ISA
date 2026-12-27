@@ -45,6 +45,8 @@ Clock gating is a technique used in digital circuits to reduce dynamic power con
 
 Instead of allowing every circuit block to receive clock pulses continuously, clock gating enables clock activity only when required.
 
+<img width="832" height="400" alt="Screenshot 2026-12-27 080611" src="https://github.com/user-attachments/assets/50d63a1b-e700-400c-8510-9c91d5f51550" />
+
 ### Key Points
 
 - Reduces unnecessary switching activity.
@@ -90,11 +92,11 @@ The validity condition is used to control the calculation pipeline.
 
 ### Makerchip Diagram
 
-![2-Cycle Calculator with Validity - Diagram](validity_calculator_diagram.png)
+<img width="1918" height="900" alt="Screenshot 2026-12-27 073737" src="https://github.com/user-attachments/assets/6f4c2882-5e14-4ce9-879b-4aaa4fd47846" />
 
 ### Makerchip Waveform
 
-![2-Cycle Calculator with Validity - Waveform](validity_calculator_waveform.png)
+<img width="1918" height="900" alt="Screenshot 2026-12-27 073757" src="https://github.com/user-attachments/assets/425f2159-cde3-4854-8a4f-16037c250298" />
 
 ### Observation
 
@@ -102,6 +104,39 @@ The validity condition is used to control the calculation pipeline.
 - The arithmetic results are calculated in the first pipeline stage.
 - The output multiplexer selects the result in the second pipeline stage.
 - The waveform helps verify the operation selection and corresponding output values.
+
+### Output and Waveform Analysis
+
+The Makerchip waveform helped me observe the intermediate arithmetic results, operation selection, and final output of the calculator.
+
+For the input values:
+
+- `$val1 = 10`
+- `$val2 = 5`
+
+The calculator produced the following results:
+
+| Signal | Operation | Decimal Output | Hexadecimal Output |
+|---|---|---:|---|
+| `$aa` | Addition (10 + 5) | 15 | `0x0000000F` |
+| `$bb` | Subtraction (10 - 5) | 5 | `0x00000005` |
+| `$cc` | Multiplication (10 × 5) | 50 | `0x00000032` |
+| `$dd` | Division (10 ÷ 5) | 2 | `0x00000002` |
+
+**Understanding the Results**
+
+1. **Addition (`$aa`):** The calculator adds 10 and 5, producing 15.
+2. **Subtraction (`$bb`):** It subtracts 5 from 10, producing 5.
+3. **Multiplication (`$cc`):** It multiplies 10 by 5, producing 50.
+4. **Division (`$dd`):** It divides 10 by 5, producing 2.
+
+The arithmetic results are generated in pipeline stage `@1`. In stage `@2`, the output multiplexer selects the appropriate result according to the operation selection signal `$op`.
+
+The hexadecimal values displayed in the waveform represent the same results in hexadecimal notation. For example, `0x00000032` represents decimal 50.
+
+This confirms the arithmetic functionality and helps demonstrate how data moves through the two-cycle calculator pipeline.
+
+---
 
 ## 4. Lab 2: Calculator with Single-Value Memory
 
@@ -143,11 +178,11 @@ The RECALL operation retrieves the previously stored value and makes it availabl
 
 ### Makerchip Diagram
 
-![Calculator with Single-Value Memory - Diagram](single_value_memory_diagram.png)
+<img width="1918" height="900" alt="Screenshot 2026-12-27 074137" src="https://github.com/user-attachments/assets/208ac872-1216-456d-9347-f33c1f6c97b1" />
 
 ### Makerchip Waveform
 
-![Calculator with Single-Value Memory - Waveform](single_value_memory_waveform.png)
+<img width="1918" height="900" alt="Screenshot 2026-12-27 074235" src="https://github.com/user-attachments/assets/e6239d71-2748-48c8-a032-4fe90d23d368" />
 
 ### Observation
 
@@ -155,6 +190,43 @@ The RECALL operation retrieves the previously stored value and makes it availabl
 - The MEM operation stores a value.
 - The RECALL operation retrieves the stored value.
 - The waveform helps verify the behavior of the memory and output selection logic.
+
+### Output and Waveform Analysis
+
+In the second lab, I extended the calculator with single-value memory functionality.
+
+Along with the four arithmetic operations, the design supports two additional operations:
+
+- **MEM (`101`):** Stores the selected value in memory.
+- **RECALL (`100`):** Retrieves the previously stored value.
+
+In my implementation, the value stored in memory is `$val1`, which is 10 (`0x0000000A`).
+
+**Understanding the Memory Output**
+
+1. **Memory Storage:** When the MEM operation is selected, the calculator stores the selected value in `$mem`.
+2. **Memory Retention:** The stored value is retained so that it can be accessed during a later operation.
+3. **Recall Operation:** When RECALL is selected, the output multiplexer selects the stored memory value.
+4. **Final Output:** The recalled value appears at `$out`.
+
+For the input value `$val1 = 10`, the expected recalled value is:
+
+| Signal | Description | Expected Value |
+|---|---|---|
+| `$mem` | Stored memory value | 10 |
+| `$out` during RECALL | Retrieved memory value | 10 |
+
+**Waveform Verification**
+
+The waveform allows me to observe:
+
+- Changes in the operation selection signal `$op`.
+- The value being written into memory.
+- Retention of the stored value.
+- Retrieval of the stored value during the RECALL operation.
+- The corresponding final output at `$out`.
+
+The diagram illustrates the memory multiplexer and output selection logic, while the waveform helps verify the behavior of the implemented memory and recall operations.
 
 ## 5. Key Learnings
 
