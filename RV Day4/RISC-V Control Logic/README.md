@@ -1,4 +1,4 @@
-# RV Day 4 – Register File and Execution Logic
+# Register File and Execution Logic
 
 > *“A processor does not just fetch and decode instructions; it must also access operands, perform operations, and store the results.”*
 
