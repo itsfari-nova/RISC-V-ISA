@@ -72,6 +72,8 @@ In a RISC-V processor, the integer Register File contains 32 registers, from `x0
 
 The read operation retrieves operand values from the registers specified by the instruction.
 
+<img width="1432" height="500" alt="Screenshot 2026-12-29 203906" src="https://github.com/user-attachments/assets/bb11bddf-9901-4294-bcbe-d97a6366b5cb" />
+
 Two read ports are used:
 
 **Read Port 1**
@@ -249,6 +251,8 @@ By observing this signal alongside `$rf_wr_index` and `$rf_wr_data`, I could und
 The read-port signals represent the source register addresses and their corresponding data values.
 
 Observing these signals helps understand how the Register File supplies operands to the execution logic.
+
+<img width="1416" height="500" alt="Screenshot 2026-12-29 204110" src="https://github.com/user-attachments/assets/bd0faeb2-f2f2-4ae2-a052-0ec813aa3ef8" />
 
 ### Overall Waveform Understanding
 
